@@ -1,0 +1,5 @@
+{
+  "name": "@blackbox/engine", "private": true, "type": "module",
+  "dependencies": { "@blackbox/domain": "workspace:*" },
+  "scripts": { "typecheck": "tsc --noEmit", "test": "bun test" }
+}
