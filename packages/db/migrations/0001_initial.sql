@@ -44,7 +44,7 @@ CREATE TABLE ledger_entries (
   transaction_id TEXT NOT NULL,
   account_id TEXT NOT NULL REFERENCES accounts(id),
   asset TEXT NOT NULL,
-  amount NUMERIC(30, 6) NOT NULL,
+  amount NUMERIC(30, 6) NOT NULL CHECK (amount > 0),
   direction TEXT NOT NULL CHECK (direction IN ('debit', 'credit')),
   reason TEXT NOT NULL,
   created_at TIMESTAMPTZ NOT NULL DEFAULT now()
