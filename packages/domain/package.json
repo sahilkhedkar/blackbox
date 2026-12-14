@@ -1,0 +1,6 @@
+{
+  "name": "@blackbox/domain",
+  "private": true,
+  "type": "module",
+  "scripts": { "typecheck": "tsc --noEmit", "test": "bun test" }
+}
