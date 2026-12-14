@@ -1,0 +1,13 @@
+{
+  "name": "blackbox",
+  "private": true,
+  "packageManager": "bun@1.4.0",
+  "workspaces": ["apps/*", "packages/*", "services/*"],
+  "scripts": {
+    "test": "bun test",
+    "typecheck": "bun run --filter '*' typecheck",
+    "dev": "turbo dev",
+    "check": "bun run typecheck && bun test"
+  },
+  "devDependencies": { "turbo": "^2.3.0", "typescript": "^5.7.0" }
+}
