@@ -1,0 +1,5 @@
+{
+  "name": "@blackbox/contracts", "private": true, "type": "module",
+  "dependencies": { "@blackbox/domain": "workspace:*" },
+  "scripts": { "typecheck": "tsc --noEmit" }
+}
