@@ -1,3 +1,11 @@
 # Database package
 
-The first migration is kept as plain SQL while the Drizzle runtime package is introduced with the API service. This keeps the domain and engine testable without a database.
+The database package owns the Drizzle schema, PostgreSQL client, migration command, ledger validation, and canonical engine-event helpers.
+
+Run the migration after starting PostgreSQL:
+
+```sh
+bun run db:migrate
+```
+
+The ledger and event helpers are pure TypeScript and can be tested without a running database.
