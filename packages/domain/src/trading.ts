@@ -1,4 +1,5 @@
 import { Money, ZERO } from "./money.ts";
+import type { SelfLockState } from "./locks.ts";
 
 export type Side = "long" | "short";
 export type OrderKind = "market";
@@ -12,12 +13,13 @@ export interface Position {
 }
 export interface AccountState {
   accountId: string; balance: Money; position?: Position; lastPrice?: Money;
-  realizedPnl: Money; processedIdempotencyKeys: Set<string>;
+  realizedPnl: Money; processedIdempotencyKeys: Set<string>; selfLock?: SelfLockState;
 }
 export type EngineEvent =
-  | { type: "order.accepted"; orderId: string; accountId: string; at: number; price: Money }
+  | { type: "order.accepted"; orderId: string; idempotencyKey: string; accountId: string; at: number; price: Money }
   | { type: "position.opened"; position: Position; at: number }
-  | { type: "position.closed"; positionId: string; accountId: string; price: Money; pnl: Money; reason: "manual" | "stop_loss" | "take_profit" | "liquidation"; at: number }
+  | { type: "position.closed"; positionId: string; accountId: string; price: Money; pnl: Money; margin: Money; reason: "manual" | "stop_loss" | "take_profit" | "liquidation"; at: number }
+  | { type: "price.updated"; accountId: string; price: Money; at: number }
   | { type: "order.rejected"; orderId: string; accountId: string; reason: string; at: number };
 export interface EngineResult { state: AccountState; events: EngineEvent[]; }
 export function emptyAccount(accountId: string, balance: Money): AccountState {
