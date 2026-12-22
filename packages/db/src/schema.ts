@@ -61,12 +61,13 @@ export const engineEvents = pgTable("engine_events", {
 }, (table) => [unique("engine_events_market_sequence").on(table.market, table.sequence)]);
 
 export const engineSnapshots = pgTable("engine_snapshots", {
-  market: text("market").primaryKey(),
+  market: text("market").notNull(),
+  accountId: text("account_id").notNull(),
   sequence: bigint("sequence", { mode: "number" }).notNull(),
   state: jsonb("state").notNull(),
   stateHash: text("state_hash").notNull(),
   createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow()
-});
+}, (table) => [primaryKey({ columns: [table.market, table.accountId] })]);
 
 export const selfLockRules = pgTable("self_lock_rules", {
   accountId: text("account_id").primaryKey().references(() => accounts.id),

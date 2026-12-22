@@ -64,11 +64,13 @@ CREATE TABLE engine_events (
 );
 
 CREATE TABLE engine_snapshots (
-  market TEXT PRIMARY KEY,
+  market TEXT NOT NULL,
+  account_id TEXT NOT NULL REFERENCES accounts(id),
   sequence BIGINT NOT NULL,
   state JSONB NOT NULL,
   state_hash TEXT NOT NULL,
-  created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  PRIMARY KEY (market, account_id)
 );
 
 CREATE TABLE self_lock_rules (
