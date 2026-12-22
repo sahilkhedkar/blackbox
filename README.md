@@ -39,9 +39,11 @@ The repository currently contains the deterministic backend foundation:
 - Stop-loss, take-profit, and liquidation evaluation
 - Idempotent order handling
 - Self-Lock rule primitives
-- Drizzle database schema and PostgreSQL migration runner
+- Drizzle database schema, PostgreSQL migration runner, and engine persistence coordinator
 - Double-entry ledger validation
 - Canonical event hashing and verification
+- Snapshot recovery and replay
+- Engine-level Self-Lock enforcement
 - Automated tests
 
 The API, frontend, live Backpack price adapter, Redis workers, and user-facing replay features are planned phases and are not yet complete.

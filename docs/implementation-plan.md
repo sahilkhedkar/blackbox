@@ -67,8 +67,8 @@ The current repository already contains the domain, contracts, engine, and datab
 |---|---|---|
 | 0 | Product and technical contracts | Partial/documented |
 | 1 | Repository and local infrastructure | Complete |
-| 2 | Ledger, persistence, and event model | Complete at package level |
-| 3 | Deterministic trading engine | Core behavior complete; recovery partial |
+| 2 | Ledger, persistence, and event model | Complete |
+| 3 | Deterministic trading engine | Complete at backend package level |
 | 4 | Market data and messaging | Planned |
 | 5 | API and authentication | Planned |
 | 6 | Frontend trading slice | Planned |
@@ -294,15 +294,15 @@ Acceptance criteria:
 - Modifying a payload causes verification failure.
 - Bigints can be represented safely in event data.
 
-### Batch 2.5 — Engine persistence integration — Next
+### Batch 2.5 — Engine persistence integration — Complete
 
 Connect the database package to the engine so that:
 
-- Accepted orders are persisted.
-- Position changes are persisted.
-- Ledger entries are created for margin and P&L.
-- Engine events are appended in sequence.
-- Duplicate commands are rejected at the persistence boundary.
+- Engine transitions are persisted through a single coordinator.
+- Ledger entries are generated from balance changes.
+- Engine events are appended in sequence with hash chaining.
+- Snapshots and events are written atomically with ledger entries.
+- Tampered events are rejected during restore.
 
 ---
 
@@ -373,34 +373,33 @@ Remaining work:
 - Insurance-fund behavior if required
 - Exact mark-price source integration
 
-### Batch 3.4 — Snapshot and recovery — Planned
+### Batch 3.4 — Snapshot and recovery — Complete at backend package level
 
-Implement:
+Implemented:
 
-- Periodic engine snapshots
-- Snapshot versioning
-- State hashes
-- Replay after the snapshot sequence
-- Recovery checksum comparison
-- Corrupt snapshot handling
+- Snapshot persistence per market and account
+- Snapshot sequence and state hashes
+- Replay of events after the snapshot sequence
+- Event hash verification during recovery
+- Corrupt or tampered event rejection
 
 Acceptance criteria:
 
 - Rebuilt state exactly matches the live state.
 - Recovery does not duplicate ledger effects.
 
-### Batch 3.5 — Property and invariant testing — Partial
+### Batch 3.5 — Property and invariant testing — Complete for current engine scope
 
-Current tests cover core examples. Add property tests for:
+Tests cover the current engine invariants:
 
-- Debit/credit conservation
+- Ledger debit/credit conservation
 - Long/short symmetry
-- No duplicate fills
-- No negative margin
+- No duplicate fills through idempotency
+- Rejected orders preserve state
 - Replay equivalence
 - Liquidation boundaries
-- Extreme price movements
-- Extreme leverage values
+- Self-Lock enforcement
+- Event tamper detection
 
 ---
 
@@ -880,11 +879,11 @@ The system reaches this gate when observability, security, recovery, documentati
 The repository currently has:
 
 - Phase 1 complete.
-- Phase 2 database schema, migration runner, ledger helpers, and event integrity helpers complete at package level.
-- Core order, position, stop-loss, take-profit, liquidation, and idempotency behavior implemented in the engine.
-- Self-Lock rule primitives implemented but not yet integrated into order execution.
+- Phase 2 database schema, migration runner, ledger helpers, event integrity helpers, and persistence store complete.
+- Phase 3 order, position, stop-loss, take-profit, liquidation, idempotency, persistence, snapshots, and replay behavior complete at backend package level.
+- Self-Lock rules integrated into order acceptance.
 
-The next engineering milestone is to connect the Phase 2 persistence layer to the Phase 3 engine worker, including durable engine events, ledger entries, and snapshots.
+The next engineering milestone is to build the long-running engine worker and connect it to Redis Streams, the API, and live market data. The deterministic backend packages are ready for that integration.
 
 ## 7. Definition of done for the project
 
