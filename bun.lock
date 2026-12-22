@@ -28,6 +28,7 @@
     "services/engine": {
       "name": "@blackbox/engine",
       "dependencies": {
+        "@blackbox/db": "workspace:*",
         "@blackbox/domain": "workspace:*",
       },
     },

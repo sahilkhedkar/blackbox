@@ -6,7 +6,8 @@
     "baseUrl": ".",
     "paths": {
       "@blackbox/domain": ["packages/domain/src/index.ts"],
-      "@blackbox/contracts": ["packages/contracts/src/index.ts"]
+      "@blackbox/contracts": ["packages/contracts/src/index.ts"],
+      "@blackbox/db": ["packages/db/src/index.ts"]
     }
   }
 }
