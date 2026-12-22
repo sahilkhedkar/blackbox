@@ -206,11 +206,11 @@ Optional future modes will provide controlled flash crashes, slippage, outages, 
 
 ### Implemented now
 
-The repository contains fixed-precision money, leveraged long and short position logic, margin reservation and release, stop-loss, take-profit, liquidation, manual close, idempotency, Self-Lock primitives, Drizzle schema, PostgreSQL migration runner, ledger validation, event hashing, and automated tests.
+The repository contains fixed-precision money, leveraged long and short position logic, margin reservation and release, stop-loss, take-profit, liquidation, manual close, idempotency, engine-level Self-Lock enforcement, Drizzle schema, PostgreSQL migration runner, atomic ledger/event/snapshot persistence, replay recovery, event hashing, and automated tests.
 
 ### Not yet implemented
 
-The repository does not yet provide a browser interface, user authentication, a running HTTP API, Backpack price polling, Redis workers, WebSocket updates, live engine persistence wiring, Time Machine UI, Survival Odds, Autopsy Reports, or production deployment.
+The repository does not yet provide a browser interface, user authentication, a running HTTP API, Backpack price polling, Redis workers, WebSocket updates, Time Machine UI, Survival Odds, Autopsy Reports, or production deployment.
 
 ## 10. Safety boundaries
 
