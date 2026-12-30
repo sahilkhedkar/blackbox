@@ -1,0 +1,7 @@
+{
+  "name": "@blackbox/price-poller",
+  "private": true,
+  "type": "module",
+  "dependencies": { "@blackbox/market-data": "workspace:*", "@blackbox/messaging": "workspace:*" },
+  "scripts": { "typecheck": "tsc --noEmit", "test": "bun test" }
+}
