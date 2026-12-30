@@ -69,7 +69,7 @@ The current repository already contains the domain, contracts, engine, and datab
 | 1 | Repository and local infrastructure | Complete |
 | 2 | Ledger, persistence, and event model | Complete |
 | 3 | Deterministic trading engine | Complete at backend package level |
-| 4 | Market data and messaging | Planned |
+| 4 | Market data and messaging | Foundation complete; worker hardening remaining |
 | 5 | API and authentication | Planned |
 | 6 | Frontend trading slice | Planned |
 | 7 | Core differentiators | Self-Lock foundation partial; others planned |
@@ -409,9 +409,9 @@ Tests cover the current engine invariants:
 
 Connect the deterministic engine to live market prices and reliable service-to-service messaging.
 
-### Batch 4.1 — Price-provider interface
+### Batch 4.1 — Price-provider interface — Complete
 
-Define an interface for:
+Implemented an interface for:
 
 - Connecting to a provider
 - Receiving ticks
@@ -426,9 +426,9 @@ Acceptance criteria:
 - Provider-specific data does not leak into the engine.
 - Recorded fixtures can replace live providers in tests.
 
-### Batch 4.2 — Backpack BTC/USDC adapter
+### Batch 4.2 — Backpack BTC/USDC adapter — Complete
 
-Implement:
+Implemented:
 
 - Backpack connection
 - BTC/USDC symbol mapping
@@ -442,9 +442,9 @@ Acceptance criteria:
 - Valid Backpack data becomes internal `price.tick` events.
 - Bad or stale data is rejected and observable.
 
-### Batch 4.3 — Redis Streams
+### Batch 4.3 — Redis Streams — Complete at package level
 
-Create streams for:
+Defined streams for:
 
 - Price ticks
 - Order commands
@@ -452,7 +452,7 @@ Create streams for:
 - Ledger commands
 - Notifications
 
-Implement:
+Implemented:
 
 - Consumer groups
 - Acknowledgements
@@ -465,9 +465,14 @@ Acceptance criteria:
 - A service restart does not lose unacknowledged work.
 - Re-delivery does not duplicate financial state.
 
-### Batch 4.4 — Engine worker
+### Batch 4.4 — Price poller and engine worker — Foundation complete
 
-Build the long-running engine process that:
+Added a price-poller service boundary that:
+
+- Connects a market-data provider to Redis price publishing.
+- Keeps the exchange adapter outside the engine.
+
+The long-running engine worker remains the next Phase 4 batch. It must:
 
 - Reads order commands
 - Reads price ticks

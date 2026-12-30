@@ -44,9 +44,11 @@ The repository currently contains the deterministic backend foundation:
 - Canonical event hashing and verification
 - Snapshot recovery and replay
 - Engine-level Self-Lock enforcement
+- Backpack market-data normalization and WebSocket adapter
+- Redis Streams primitives and price-poller service boundary
 - Automated tests
 
-The API, frontend, live Backpack price adapter, Redis workers, and user-facing replay features are planned phases and are not yet complete.
+The API, frontend, Redis engine worker, and user-facing replay features are planned phases and are not yet complete. The Backpack adapter and price-poller/messaging foundation are now implemented and tested.
 
 ## Technology stack
 
@@ -96,6 +98,9 @@ bun run check
 - `packages/contracts` — shared order and price-event contracts
 - `packages/db` — Drizzle schema, migrations, ledger, and event integrity helpers
 - `services/engine` — deterministic trading engine
+- `services/price-poller` — market-data to Redis price-stream boundary
+- `packages/market-data` — provider interface and Backpack adapter
+- `packages/messaging` — Redis Streams wrapper
 - `docs/product.md` — detailed product explanation
 - `docs/implementation-plan.md` — complete phase and batch roadmap
 

@@ -7,7 +7,9 @@
     "paths": {
       "@blackbox/domain": ["packages/domain/src/index.ts"],
       "@blackbox/contracts": ["packages/contracts/src/index.ts"],
-      "@blackbox/db": ["packages/db/src/index.ts"]
+      "@blackbox/db": ["packages/db/src/index.ts"],
+      "@blackbox/market-data": ["packages/market-data/src/index.ts"],
+      "@blackbox/messaging": ["packages/messaging/src/index.ts"]
     }
   }
 }
