@@ -1,0 +1,7 @@
+{
+  "name": "@blackbox/messaging",
+  "private": true,
+  "type": "module",
+  "dependencies": { "redis": "^4.7.0" },
+  "scripts": { "typecheck": "tsc --noEmit", "test": "bun test" }
+}
