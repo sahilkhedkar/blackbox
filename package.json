@@ -7,6 +7,7 @@
     "test": "bun test",
     "typecheck": "bun run --filter '*' typecheck",
     "db:migrate": "bun run --cwd packages/db migrate",
+    "api:dev": "bun run --cwd apps/api dev",
     "dev": "turbo dev",
     "check": "bun run typecheck && bun test"
   },
