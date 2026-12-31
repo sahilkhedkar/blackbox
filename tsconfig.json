@@ -10,6 +10,7 @@
       "@blackbox/db": ["packages/db/src/index.ts"],
       "@blackbox/market-data": ["packages/market-data/src/index.ts"],
       "@blackbox/messaging": ["packages/messaging/src/index.ts"]
+      ,"@blackbox/engine": ["services/engine/src/index.ts"]
     }
   }
 }
