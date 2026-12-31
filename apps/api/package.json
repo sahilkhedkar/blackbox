@@ -1,0 +1,15 @@
+{
+  "name": "@blackbox/api",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@better-auth/drizzle-adapter": "latest",
+    "@blackbox/db": "workspace:*",
+    "@blackbox/domain": "workspace:*",
+    "@blackbox/engine": "workspace:*",
+    "@elysiajs/cors": "latest",
+    "better-auth": "latest",
+    "elysia": "latest"
+  },
+  "scripts": { "dev": "bun run --watch src/index.ts", "start": "bun run src/index.ts", "typecheck": "tsc --noEmit", "test": "bun test" }
+}
