@@ -44,11 +44,12 @@ The repository currently contains the deterministic backend foundation:
 - Canonical event hashing and verification
 - Snapshot recovery and replay
 - Engine-level Self-Lock enforcement
+- Elysia API with Better Auth integration and protected trading routes
 - Backpack market-data normalization and WebSocket adapter
 - Redis Streams primitives and price-poller service boundary
 - Automated tests
 
-The API, frontend, Redis engine worker, and user-facing replay features are planned phases and are not yet complete. The Backpack adapter and price-poller/messaging foundation are now implemented and tested.
+The frontend, Redis engine worker, and user-facing replay features are planned phases and are not yet complete. The API/auth foundation, Backpack adapter, and price-poller/messaging foundation are implemented and tested.
 
 ## Technology stack
 
@@ -99,6 +100,7 @@ bun run check
 - `packages/db` — Drizzle schema, migrations, ledger, and event integrity helpers
 - `services/engine` — deterministic trading engine
 - `services/price-poller` — market-data to Redis price-stream boundary
+- `apps/api` — Elysia API, Better Auth integration, and paper-trading routes
 - `packages/market-data` — provider interface and Backpack adapter
 - `packages/messaging` — Redis Streams wrapper
 - `docs/product.md` — detailed product explanation

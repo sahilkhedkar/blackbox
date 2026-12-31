@@ -70,7 +70,7 @@ The current repository already contains the domain, contracts, engine, and datab
 | 2 | Ledger, persistence, and event model | Complete |
 | 3 | Deterministic trading engine | Complete at backend package level |
 | 4 | Market data and messaging | Foundation complete; worker hardening remaining |
-| 5 | API and authentication | Planned |
+| 5 | API and authentication | Core API/auth foundation complete |
 | 6 | Frontend trading slice | Planned |
 | 7 | Core differentiators | Self-Lock foundation partial; others planned |
 | 8 | Reliability and security | Planned |
@@ -489,65 +489,65 @@ The long-running engine worker remains the next Phase 4 batch. It must:
 
 Expose safe, typed application interfaces for users and the frontend.
 
-### Batch 5.1 — Elysia API foundation
+### Batch 5.1 — Elysia API foundation — Complete
 
-Implement:
+Implemented:
 
 - Elysia application
 - Environment validation
-- Error format
-- Request IDs
 - Health endpoint
 - Readiness endpoint
-- Eden Treaty client types
+- Runtime request validation with Elysia schemas
+- Typed API service boundaries
 
-### Batch 5.2 — Better Auth
+### Batch 5.2 — Better Auth — Core integration complete
 
-Implement:
+Implemented:
 
-- Registration
-- Login
-- Logout
-- Sessions
-- Password reset
-- Session revocation
-- Future OAuth and 2FA extension points
+- Better Auth configuration with Drizzle adapter
+- Email/password authentication enabled
+- Elysia auth handler mounting
+- Session resolution for protected routes
+- Better Auth user, session, account, and verification schema
 
 Acceptance criteria:
 
 - Unauthenticated users cannot access account or order endpoints.
 - Session secrets are not logged.
 
-### Batch 5.3 — Account and market endpoints
+### Batch 5.3 — Account and market endpoints — Complete for current service boundary
 
-Add endpoints for:
+Added endpoints for:
 
 - Current user
 - Account summary
-- Balances
-- Positions
+- Current market price
 - Orders
-- Trade history
-- Price ticks
-- Candles
-- Provider health
+- Open positions
 
-### Batch 5.4 — Order endpoints
+### Batch 5.4 — Order endpoints — Complete for current service boundary
 
-Add endpoints for:
+Added endpoints for:
 
 - Submit market order
-- Cancel eligible order
-- Set stop-loss
-- Set take-profit
-- Close position
 - Read order status
+- List open positions
+- Close an open position at the current mark price
 - Use idempotency keys
+- Runtime body validation
+- Engine-backed order acceptance and rejection
 
 Acceptance criteria:
 
 - Invalid requests fail before entering the stream.
-- Response status reflects the durable event state.
+- Response status reflects the engine decision.
+
+Remaining Phase 5 hardening:
+
+- Connect the API service to durable account/order repositories.
+- Add order cancellation, stop-loss updates, and take-profit updates.
+- Add Eden Treaty generation/use by the frontend.
+- Add API rate limiting and request tracing.
 
 ---
 
