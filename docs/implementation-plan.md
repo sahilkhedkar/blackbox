@@ -71,7 +71,7 @@ The current repository already contains the domain, contracts, engine, and datab
 | 3 | Deterministic trading engine | Complete at backend package level |
 | 4 | Market data and messaging | Foundation complete; worker hardening remaining |
 | 5 | API and authentication | Core API/auth foundation complete |
-| 6 | Frontend trading slice | Planned |
+| 6 | Frontend trading slice | Core dashboard complete; WebSocket hardening remaining |
 | 7 | Core differentiators | Self-Lock foundation partial; others planned |
 | 8 | Reliability and security | Planned |
 | 9 | Pilot release | Planned |
@@ -557,21 +557,21 @@ Remaining Phase 5 hardening:
 
 Allow a user to complete and review a paper trade in the browser.
 
-### Batch 6.1 — Next.js application shell
+### Batch 6.1 — Next.js application shell — Complete
 
-Implement:
+Implemented:
 
-- Next.js app
-- Authentication pages
-- Protected routes
-- Navigation
+- Next.js App Router application
+- Login screen
+- Trading dashboard shell
+- Navigation/status header
 - Loading states
-- Error states
+- Error and demo-mode states
 - Responsive layout
 
-### Batch 6.2 — Account dashboard
+### Batch 6.2 — Account dashboard — Complete
 
-Display:
+Displays:
 
 - Virtual balance
 - Available margin
@@ -581,9 +581,9 @@ Display:
 - Unrealized P&L
 - Recent events
 
-### Batch 6.3 — Trading screen
+### Batch 6.3 — Trading screen — Complete
 
-Implement:
+Implemented:
 
 - Lightweight Charts price chart
 - Long/short order form
@@ -594,9 +594,9 @@ Implement:
 - Liquidation information
 - Order rejection messages
 
-### Batch 6.4 — Real-time updates
+### Batch 6.4 — Real-time updates — Initial polling complete
 
-Connect WebSockets for:
+The dashboard currently refreshes API data periodically. WebSocket wiring remains for the next realtime batch:
 
 - Price updates
 - Order state
@@ -605,9 +605,9 @@ Connect WebSockets for:
 - Take-profit execution
 - Liquidation notifications
 
-### Batch 6.5 — History screen
+### Batch 6.5 — History and event recorder — Core complete
 
-Display:
+Displays:
 
 - Orders
 - Fills
@@ -615,6 +615,8 @@ Display:
 - P&L
 - Ledger activity
 - Event timeline
+
+The current dashboard includes a recent order-event recorder. Full historical pagination and ledger views remain hardening work.
 
 ---
 
