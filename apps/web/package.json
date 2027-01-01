@@ -1,0 +1,14 @@
+{
+  "name": "@blackbox/web",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "lightweight-charts": "latest",
+    "next": "latest",
+    "react": "latest",
+    "react-dom": "latest",
+    "zustand": "latest"
+  },
+  "devDependencies": { "@types/node": "latest", "@types/react": "latest", "@types/react-dom": "latest" },
+  "scripts": { "dev": "next dev", "build": "next build", "start": "next start", "typecheck": "tsc --noEmit", "test": "bun test" }
+}
