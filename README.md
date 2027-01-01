@@ -49,7 +49,7 @@ The repository currently contains the deterministic backend foundation:
 - Redis Streams primitives and price-poller service boundary
 - Automated tests
 
-The frontend, Redis engine worker, and user-facing replay features are planned phases and are not yet complete. The API/auth foundation, Backpack adapter, and price-poller/messaging foundation are implemented and tested.
+The frontend dashboard is now implemented. The Redis engine worker and user-facing replay features are still planned. The API/auth foundation, Backpack adapter, price-poller/messaging foundation, and web dashboard are implemented and tested.
 
 ## Technology stack
 
@@ -101,6 +101,7 @@ bun run check
 - `services/engine` — deterministic trading engine
 - `services/price-poller` — market-data to Redis price-stream boundary
 - `apps/api` — Elysia API, Better Auth integration, and paper-trading routes
+- `apps/web` — Next.js trading dashboard with chart, order form, and account panels
 - `packages/market-data` — provider interface and Backpack adapter
 - `packages/messaging` — Redis Streams wrapper
 - `docs/product.md` — detailed product explanation
