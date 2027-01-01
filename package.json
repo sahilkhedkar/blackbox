@@ -8,6 +8,7 @@
     "typecheck": "bun run --filter '*' typecheck",
     "db:migrate": "bun run --cwd packages/db migrate",
     "api:dev": "bun run --cwd apps/api dev",
+    "web:dev": "bun run --cwd apps/web dev",
     "dev": "turbo dev",
     "check": "bun run typecheck && bun test"
   },
